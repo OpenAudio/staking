@@ -30,15 +30,16 @@ function createAudiusProposal(
         description
       }
       await aud.Governance.submitProposal(proposal)
-
-      // Repull proposal
-      await dispatch(fetchActiveProposals())
-
-      setStatus(Status.Success)
     } catch (err) {
       setStatus(Status.Failure)
       setError(err.message)
+      return
     }
+
+    setStatus(Status.Success)
+    dispatch(fetchActiveProposals()).catch((error) =>
+      console.error('Unable to refresh active proposals', error)
+    )
   }
 }
 
